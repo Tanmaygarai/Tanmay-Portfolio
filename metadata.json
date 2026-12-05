@@ -1,0 +1,6 @@
+{
+  "name": "Personal Portfolio",
+  "description": "Minimal, text-led personal portfolio showcasing development work, teaching, experience, and education.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanmay Garai — Developer. Creator. Teacher.</title>
+  <meta name="description" content="Personal portfolio of Tanmay Garai, a 3rd year B.Sc. Computer Science student from Bankura, West Bengal. Developer, creator, and teacher at Learn With TG." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Tanmay Garai — Developer. Creator. Teacher." />
+  <meta property="og:description" content="I build for the web and share what I learn through Learn With TG." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tanmay Garai — Developer. Creator. Teacher." />
+  <meta name="twitter:description" content="I build for the web and share what I learn through Learn With TG." />
+  <meta name="theme-color" content="#F8FAFC" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232563EB'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./script.js"></script>
+</head>
+<body id="top">
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Bottom-left scroll percentage -->
+  <div class="scroll-meter" id="scroll-meter" aria-hidden="true">
+    <span class="scroll-meter__value" id="scroll-percent">000%</span>
+  </div>
+
+  <div class="page">
+    <div class="container">
+      <!-- 1. Top Navigation -->
+      <header class="site-header">
+        <a href="#top" class="brand" id="brand-name">Tanmay Garai</a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Toggle light/dark theme"
+          >
+            <svg class="theme-icon theme-icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="theme-icon theme-icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-stack">
+        <!-- 2. Hero -->
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-blob-stage">
+            <button
+              type="button"
+              class="hero-blob"
+              id="hero-blob"
+              aria-expanded="false"
+              aria-label="Expand portrait of Tanmay Garai. Hover, press and hold, or tap to reveal full photo."
+            >
+              <span class="hero-blob__media">
+                <img
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-05_at_10.48.21_AM_2be82fc8.jpeg"
+                  alt="Portrait of Tanmay Garai"
+                  class="hero-blob__img"
+                  id="hero-photo"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+            </button>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title" data-reveal-words>
+            Developer.<br />Creator.<br /><span class="accent">Teacher.</span>
+          </h1>
+
+          <p class="hero-intro" id="hero-intro">
+            I am Tanmay Garai, a 3rd year B.Sc. Computer Science student from Bankura, West Bengal. I build for the web and share what I learn through Learn With TG.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary" id="open-resume-btn">View Resume</a>
+            <a href="#principles" class="scroll-cue">Scroll ↓</a>
+          </div>
+        </section>
+
+        <!-- 3. Three Short Points -->
+        <section id="principles" class="points-grid" aria-label="Core principles" data-reveal-section>
+          <div class="point-item">
+            <h3 class="point-title" id="point-1-title">Keep it simple</h3>
+            <p class="point-text" id="point-1-desc">Clear ideas, clean code and easy-to-use pages.</p>
+          </div>
+          <div class="point-item">
+            <h3 class="point-title" id="point-2-title">Build in public</h3>
+            <p class="point-text" id="point-2-desc">I share my work and improve it with feedback.</p>
+          </div>
+          <div class="point-item">
+            <h3 class="point-title" id="point-3-title">Learn by teaching</h3>
+            <p class="point-text" id="point-3-desc">Explaining a topic helps me understand it better.</p>
+          </div>
+        </section>
+
+        <!-- 4. How I Work + Stats -->
+        <section class="process-section" aria-labelledby="process-heading" data-reveal-section>
+          <h2 id="process-heading" class="section-heading" data-reveal-words>How I work</h2>
+
+          <div class="process-flow" id="process-flow" role="list" aria-label="Workflow steps">
+            <div class="process-step" role="listitem">Idea</div>
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step" role="listitem">Design</div>
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step" role="listitem">Code</div>
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step" role="listitem">Test</div>
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step process-step--accent" role="listitem">Publish</div>
+          </div>
+
+          <div class="stats-grid" id="stats-grid" aria-label="Highlights">
+            <div class="stat-item">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">6</div>
+              <div class="stat-label">Skills</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">2 yrs</div>
+              <div class="stat-label">Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">3rd Yr</div>
+              <div class="stat-label">B.Sc. CS</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Experience -->
+        <section id="experience" class="timeline-section" aria-labelledby="experience-heading" data-reveal-section>
+          <h2 id="experience-heading" class="section-heading" data-reveal-words>Experience</h2>
+          <div id="experience-list">
+            <article class="timeline-row">
+              <div class="timeline-date">2 Years</div>
+              <div class="timeline-body">
+                <h3 class="timeline-title">Web Development</h3>
+                <details class="timeline-details">
+                  <summary class="timeline-summary">Details</summary>
+                  <p class="timeline-copy">Designing and building clean, easy-to-use websites with HTML, CSS, and JavaScript, including Learn With TG.</p>
+                </details>
+              </div>
+            </article>
+
+            <article class="timeline-row">
+              <div class="timeline-date">2 Years</div>
+              <div class="timeline-body">
+                <h3 class="timeline-title">Content Creation &amp; Teaching</h3>
+                <details class="timeline-details">
+                  <summary class="timeline-summary">Details</summary>
+                  <p class="timeline-copy">Creating tutorials, learning videos, and short vertical Java lessons in Hinglish on Learn With TG.</p>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Selected Work -->
+        <section id="work" class="work-section" aria-labelledby="work-heading" data-reveal-section>
+          <h2 id="work-heading" class="section-heading" data-reveal-words>Selected work</h2>
+
+          <div class="work-grid" id="work-grid">
+            <article class="work-card" tabindex="0" data-project-id="learn-with-tg">
+              <div class="work-meta">Web · Developer</div>
+              <h3 class="work-title">
+                <span class="title-roll">
+                  <span class="title-roll__primary">Learn With TG Website</span>
+                  <span class="title-roll__clone" aria-hidden="true">Learn With TG Website</span>
+                </span>
+              </h3>
+              <p class="work-desc">The online home of Learn With TG.</p>
+              <div class="work-card-footer">
+                <a
+                  href="https://learnwithtg.site/"
+                  class="work-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit site →
+                </a>
+                <button type="button" class="work-preview-btn" data-preview-project="learn-with-tg">Preview</button>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0" data-project-id="java-series">
+              <div class="work-meta">YouTube · Hinglish</div>
+              <h3 class="work-title">
+                <span class="title-roll">
+                  <span class="title-roll__primary">Java Tutorial Series</span>
+                  <span class="title-roll__clone" aria-hidden="true">Java Tutorial Series</span>
+                </span>
+              </h3>
+              <p class="work-desc">Short vertical Java lessons in Hinglish.</p>
+              <div class="work-card-footer">
+                <a
+                  href="https://www.youtube.com/@LearnWith-TG"
+                  class="work-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch series →
+                </a>
+                <button type="button" class="work-preview-btn" data-preview-project="java-series">Preview</button>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0" data-project-id="learn-with-tg-channel">
+              <div class="work-meta">YouTube · Creator</div>
+              <h3 class="work-title">
+                <span class="title-roll">
+                  <span class="title-roll__primary">Learn With TG Channel</span>
+                  <span class="title-roll__clone" aria-hidden="true">Learn With TG Channel</span>
+                </span>
+              </h3>
+              <p class="work-desc">Tutorials and learning videos.</p>
+              <div class="work-card-footer">
+                <a
+                  href="https://www.youtube.com/@LearnWith-TG"
+                  class="work-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit channel →
+                </a>
+                <button type="button" class="work-preview-btn" data-preview-project="learn-with-tg-channel">Preview</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Education -->
+        <section id="education" class="timeline-section" aria-labelledby="education-heading" data-reveal-section>
+          <h2 id="education-heading" class="section-heading" data-reveal-words>Education</h2>
+
+          <div id="education-list">
+            <article class="timeline-row timeline-row--compact">
+              <div class="timeline-date">3rd Year</div>
+              <div class="timeline-body">
+                <h3 class="timeline-title">B.Sc. Computer Science</h3>
+                <p class="timeline-sub">Pandit Raghunath Murmu Smriti Mahavidyalaya · Bankura, West Bengal</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="education-meta" id="education-meta">
+            Skills: HTML, CSS, JavaScript, Java, Web Design, Video Creation · Languages: Bengali, English, Hindi · Hobbies: Listening to songs, Research in free time
+          </p>
+        </section>
+
+        <!-- 8. How I Work, in Four Lines -->
+        <section class="four-lines-section" aria-labelledby="four-lines-heading" data-reveal-section>
+          <h2 id="four-lines-heading" class="section-heading" data-reveal-words>How I work, in four lines</h2>
+          <ol class="four-lines-list" id="four-lines-list">
+            <li>Stay curious and research well.</li>
+            <li>Keep the design clean.</li>
+            <li>Learn by building.</li>
+            <li>Share what you learn.</li>
+          </ol>
+        </section>
+
+        <!-- 9. Contact -->
+        <section id="contact" class="contact-card" aria-labelledby="contact-heading" data-reveal-section>
+          <h2 id="contact-heading" class="contact-heading" data-reveal-words>Say hello</h2>
+          <div class="contact-email-row">
+            <a href="mailto:tgarai603@gmail.com" class="contact-email" id="contact-email-text">tgarai603@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address">
+              Copy
+            </button>
+          </div>
+          <div class="contact-links" id="contact-links">
+            <a href="https://learnwithtg.site/" target="_blank" rel="noopener noreferrer">Website</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/tanmay-garai-b7757a361" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/Devil513224" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.youtube.com/@LearnWith-TG" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="contact-link-btn" id="contact-resume-btn">Resume</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- 10. Footer -->
+      <footer class="site-footer">
+        <div class="footer-meta" id="footer-meta">© 2026 Tanmay Garai · Bankura, West Bengal</div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#work">Work</a>
+          <span aria-hidden="true">·</span>
+          <a href="#experience">Experience</a>
+          <span aria-hidden="true">·</span>
+          <a href="#education">Education</a>
+          <span aria-hidden="true">·</span>
+          <a href="#contact">Contact</a>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="footer-admin-btn" id="open-admin-btn">Admin</button>
+          <span aria-hidden="true">·</span>
+          <a href="#top" class="footer-top">Back to top ↑</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <dialog class="modal" id="resume-modal" aria-labelledby="resume-modal-title">
+    <div class="modal__surface">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow">Resume Preview</p>
+          <h2 class="modal__title" id="resume-modal-title">Tanmay Garai</h2>
+        </div>
+        <div class="modal__header-actions">
+          <button type="button" class="modal__action-btn" id="print-resume-btn">Print / PDF</button>
+          <button type="button" class="modal__close" data-close-modal="resume-modal" aria-label="Close resume preview">✕</button>
+        </div>
+      </div>
+
+      <div class="modal__body resume-sheet" id="resume-sheet">
+        <p class="resume-sheet__meta">Bankura, West Bengal · Age 20 · tgarai603@gmail.com · learnwithtg.site</p>
+        <p class="resume-sheet__summary">I am Tanmay Garai, a 3rd year B.Sc. Computer Science student from Bankura, West Bengal. I build for the web and share what I learn through Learn With TG.</p>
+
+        <div class="resume-sheet__section">
+          <h3>Experience</h3>
+          <div class="resume-sheet__item">
+            <div class="resume-sheet__row">
+              <strong>Web Development &amp; Content Creation</strong>
+              <span>2 Years</span>
+            </div>
+            <p>Building clean web pages and creating educational programming tutorials on Learn With TG.</p>
+          </div>
+        </div>
+
+        <div class="resume-sheet__section">
+          <h3>Selected work</h3>
+          <div class="resume-sheet__item">
+            <div class="resume-sheet__row">
+              <strong>Learn With TG Website</strong>
+              <span>Web · Developer</span>
+            </div>
+            <p>The online home of Learn With TG — https://learnwithtg.site/</p>
+          </div>
+          <div class="resume-sheet__item">
+            <div class="resume-sheet__row">
+              <strong>Java Tutorial Series</strong>
+              <span>YouTube · Hinglish</span>
+            </div>
+            <p>Short vertical Java lessons in Hinglish — https://www.youtube.com/@LearnWith-TG</p>
+          </div>
+          <div class="resume-sheet__item">
+            <div class="resume-sheet__row">
+              <strong>Learn With TG Channel</strong>
+              <span>YouTube · Creator</span>
+            </div>
+            <p>Tutorials and learning videos — https://www.youtube.com/@LearnWith-TG</p>
+          </div>
+        </div>
+
+        <div class="resume-sheet__section">
+          <h3>Education</h3>
+          <div class="resume-sheet__item">
+            <div class="resume-sheet__row">
+              <strong>B.Sc. Computer Science — Pandit Raghunath Murmu Smriti Mahavidyalaya</strong>
+              <span>3rd Year</span>
+            </div>
+            <p>Bankura, West Bengal</p>
+          </div>
+        </div>
+
+        <div class="resume-sheet__section">
+          <h3>Skills &amp; Languages</h3>
+          <p>Skills: HTML, CSS, JavaScript, Java, Web Design, Video Creation · Languages: Bengali, English, Hindi · Hobbies: Listening to songs, Research in free time</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Project Quick-Preview Modal -->
+  <dialog class="modal" id="project-modal" aria-labelledby="project-modal-title">
+    <div class="modal__surface">
+      <div class="modal__header">
+        <p class="modal__eyebrow" id="project-modal-meta">Web · Developer</p>
+        <button type="button" class="modal__close" data-close-modal="project-modal" aria-label="Close project preview">✕</button>
+      </div>
+      <div class="modal__body">
+        <h2 class="modal__title" id="project-modal-title">Project Title</h2>
+        <p class="modal__desc" id="project-modal-desc"></p>
+        <ul class="modal__list" id="project-modal-points"></ul>
+        <div class="modal__footer" id="project-modal-action"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Auth Gate Modal (Google Sign-In + Gmail OTP before Admin Panel opens) -->
+  <dialog class="modal modal--auth" id="admin-auth-modal" aria-labelledby="admin-auth-title">
+    <div class="modal__surface modal__surface--admin">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow" id="admin-auth-eyebrow">Owner Verification</p>
+          <h2 class="modal__title" id="admin-auth-title">Sign In First</h2>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="admin-auth-modal" aria-label="Close sign in dialog">✕</button>
+      </div>
+
+      <!-- Step 1: Google Sign-In -->
+      <div class="admin-auth" id="admin-auth-view">
+        <p class="admin-auth__copy" id="admin-auth-message">
+          Sign in with your authorized Google account, then verify via 6-digit Gmail OTP.
+        </p>
+        <div class="admin-auth__actions">
+          <button type="button" class="modal__action-btn" id="admin-signin-btn">Continue with Google</button>
+          <button type="button" class="admin-btn admin-btn--ghost" id="admin-auth-signout-btn" hidden>Sign out</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 6-Digit Gmail OTP -->
+      <div class="admin-auth" id="admin-otp-view" hidden>
+        <p class="admin-auth__copy" id="admin-otp-message">
+          We will send a 6-digit verification code to your authorized Gmail address.
+        </p>
+        <div class="admin-auth__actions">
+          <button type="button" class="admin-btn" id="admin-otp-send-btn">Send 6-Digit OTP</button>
+          <button type="button" class="admin-btn admin-btn--ghost" id="admin-otp-signout-btn">Switch account</button>
+        </div>
+        <form class="admin-otp-form" id="admin-otp-form">
+          <label class="admin-field admin-field--full">
+            <span>Enter 6-Digit Gmail OTP</span>
+            <input
+              type="text"
+              id="admin-otp-input"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="123456"
+              required
+            />
+          </label>
+          <p class="admin-status" id="admin-otp-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="modal__action-btn" id="admin-otp-verify-btn">Verify &amp; Open Admin Panel</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Panel Modal (opens only after verified sign-in) -->
+  <dialog class="modal modal--admin" id="admin-modal" aria-labelledby="admin-modal-title">
+    <div class="modal__surface modal__surface--admin">
+      <div class="modal__header">
+        <div>
+          <p class="modal__eyebrow">Portfolio Control Center</p>
+          <h2 class="modal__title" id="admin-modal-title">Admin Panel</h2>
+        </div>
+        <div class="modal__header-actions">
+          <button type="button" class="admin-btn admin-btn--ghost" id="admin-signout-btn">Sign out</button>
+          <button type="button" class="modal__close" data-close-modal="admin-modal" aria-label="Close admin panel">✕</button>
+        </div>
+      </div>
+
+      <!-- Authenticated Editor -->
+      <form class="admin-form" id="admin-form">
+        <div class="admin-topbar">
+          <span class="admin-user-email" id="admin-user-email"></span>
+          <div class="admin-topbar-actions">
+            <button type="button" class="admin-btn admin-btn--ghost" id="admin-export-btn">Export JSON</button>
+            <label class="admin-btn admin-btn--ghost admin-import-label">
+              Import JSON
+              <input type="file" id="admin-import-input" accept="application/json" hidden />
+            </label>
+            <button type="button" class="admin-btn admin-btn--ghost" id="admin-reset-btn">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="profile">Profile &amp; Hero</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="work">Work &amp; Experience</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="skills">Education &amp; Principles</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="contact">Contact &amp; Links</button>
+        </div>
+
+        <div class="admin-panels">
+          <!-- Tab 1: Profile & Hero -->
+          <div class="admin-panel is-active" data-admin-panel="profile">
+            <div class="admin-grid">
+              <label class="admin-field">
+                <span>Full Name</span>
+                <input type="text" name="name" maxlength="80" required />
+              </label>
+              <label class="admin-field">
+                <span>Age</span>
+                <input type="text" name="age" maxlength="20" required />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>City / District</span>
+                <input type="text" name="city" maxlength="120" required />
+              </label>
+              <div class="admin-field admin-field--full">
+                <span>Portrait Photo URL or Path</span>
+                <div class="admin-inline-row">
+                  <input type="text" name="photoUrl" maxlength="500" required />
+                  <button type="button" class="admin-btn admin-btn--ghost" id="admin-default-photo-btn">Default</button>
+                </div>
+              </div>
+              <label class="admin-field">
+                <span>Headline Line 1</span>
+                <input type="text" name="headlineLine1" maxlength="40" required />
+              </label>
+              <label class="admin-field">
+                <span>Headline Line 2</span>
+                <input type="text" name="headlineLine2" maxlength="40" required />
+              </label>
+              <label class="admin-field">
+                <span>Headline Line 3 (Blue Accent)</span>
+                <input type="text" name="headlineLine3" maxlength="40" required />
+              </label>
+              <label class="admin-field">
+                <span>Footer Year</span>
+                <input type="text" name="footerYear" maxlength="10" required />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>About Me / Hero Intro</span>
+                <textarea name="intro" rows="3" maxlength="500" required></textarea>
+              </label>
+            </div>
+
+            <div class="admin-subsection">
+              <h3>Three Short Points</h3>
+              <div class="admin-grid">
+                <label class="admin-field">
+                  <span>Point 1 Title</span>
+                  <input type="text" name="point1Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Point 1 Sentence</span>
+                  <input type="text" name="point1Desc" maxlength="200" required />
+                </label>
+                <label class="admin-field">
+                  <span>Point 2 Title</span>
+                  <input type="text" name="point2Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Point 2 Sentence</span>
+                  <input type="text" name="point2Desc" maxlength="200" required />
+                </label>
+                <label class="admin-field">
+                  <span>Point 3 Title</span>
+                  <input type="text" name="point3Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Point 3 Sentence</span>
+                  <input type="text" name="point3Desc" maxlength="200" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="admin-subsection">
+              <div class="admin-subsection-head">
+                <h3>How I Work Steps &amp; Stats</h3>
+              </div>
+              <label class="admin-field">
+                <span>Workflow Steps (comma-separated, max 8)</span>
+                <input type="text" name="processSteps" maxlength="240" required />
+              </label>
+              <div class="admin-repeater-head">
+                <span>Stats Items (max 6)</span>
+                <button type="button" class="admin-btn admin-btn--ghost" id="add-stat-btn">+ Add Stat</button>
+              </div>
+              <div class="admin-repeater" id="admin-stats-list"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Work & Experience -->
+          <div class="admin-panel" data-admin-panel="work">
+            <div class="admin-subsection">
+              <div class="admin-repeater-head">
+                <h3>Experience Timeline (max 10)</h3>
+                <button type="button" class="admin-btn admin-btn--ghost" id="add-experience-btn">+ Add Experience</button>
+              </div>
+              <div class="admin-repeater" id="admin-experiences-list"></div>
+            </div>
+
+            <div class="admin-subsection">
+              <div class="admin-repeater-head">
+                <h3>Selected Work Projects (max 12)</h3>
+                <button type="button" class="admin-btn admin-btn--ghost" id="add-project-btn">+ Add Project</button>
+              </div>
+              <div class="admin-repeater" id="admin-projects-list"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Education & Principles -->
+          <div class="admin-panel" data-admin-panel="skills">
+            <div class="admin-subsection">
+              <div class="admin-repeater-head">
+                <h3>Education (max 6)</h3>
+                <button type="button" class="admin-btn admin-btn--ghost" id="add-education-btn">+ Add Education</button>
+              </div>
+              <div class="admin-repeater" id="admin-education-list"></div>
+            </div>
+
+            <div class="admin-grid">
+              <label class="admin-field admin-field--full">
+                <span>Skills</span>
+                <input type="text" name="skills" maxlength="300" />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>Languages</span>
+                <input type="text" name="languages" maxlength="200" />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>Hobbies</span>
+                <input type="text" name="hobbies" maxlength="200" />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>How I Work, in Four Lines (one per line, max 8)</span>
+                <textarea name="principles" rows="4" maxlength="800" required></textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tab 4: Contact & Links -->
+          <div class="admin-panel" data-admin-panel="contact">
+            <div class="admin-grid">
+              <label class="admin-field">
+                <span>Contact Heading</span>
+                <input type="text" name="contactHeading" maxlength="80" required />
+              </label>
+              <label class="admin-field">
+                <span>Contact Email</span>
+                <input type="email" name="contactEmail" maxlength="120" required />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>Website URL</span>
+                <input type="url" name="websiteUrl" maxlength="300" placeholder="https://..." />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>LinkedIn URL</span>
+                <input type="url" name="linkedinUrl" maxlength="300" placeholder="https://..." />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>GitHub URL</span>
+                <input type="url" name="githubUrl" maxlength="300" placeholder="https://..." />
+              </label>
+              <label class="admin-field admin-field--full">
+                <span>YouTube URL</span>
+                <input type="url" name="youtubeUrl" maxlength="300" placeholder="https://..." />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-save-bar">
+          <span class="admin-status" id="admin-status" role="status" aria-live="polite"></span>
+          <button type="submit" class="modal__action-btn" id="admin-save-btn">Save &amp; Publish</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

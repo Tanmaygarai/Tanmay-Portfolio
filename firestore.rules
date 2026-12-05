@@ -1,0 +1,156 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'garai.com2006@gmail.com' ||
+        request.auth.token.email == 'tgarai603@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        isBootstrappedAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidPortfolio(data) {
+      return data.keys().hasAll([
+        'name', 'age', 'city', 'photoUrl',
+        'headlineLine1', 'headlineLine2', 'headlineLine3', 'intro',
+        'point1Title', 'point1Desc', 'point2Title', 'point2Desc', 'point3Title', 'point3Desc',
+        'processSteps', 'stats', 'experiences', 'projects', 'education',
+        'skills', 'languages', 'hobbies', 'principles',
+        'contactHeading', 'contactEmail', 'websiteUrl', 'linkedinUrl', 'githubUrl', 'youtubeUrl',
+        'footerYear', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'name', 'age', 'city', 'photoUrl',
+        'headlineLine1', 'headlineLine2', 'headlineLine3', 'intro',
+        'point1Title', 'point1Desc', 'point2Title', 'point2Desc', 'point3Title', 'point3Desc',
+        'processSteps', 'stats', 'experiences', 'projects', 'education',
+        'skills', 'languages', 'hobbies', 'principles',
+        'contactHeading', 'contactEmail', 'websiteUrl', 'linkedinUrl', 'githubUrl', 'youtubeUrl',
+        'footerYear', 'updatedBy', 'updatedAt'
+      ]) &&
+      isBoundedStr(data.name, 1, 80) &&
+      isBoundedStr(data.age, 1, 20) &&
+      isBoundedStr(data.city, 1, 120) &&
+      isBoundedStr(data.photoUrl, 1, 500) &&
+      isBoundedStr(data.headlineLine1, 1, 40) &&
+      isBoundedStr(data.headlineLine2, 1, 40) &&
+      isBoundedStr(data.headlineLine3, 1, 40) &&
+      isBoundedStr(data.intro, 1, 500) &&
+      isBoundedStr(data.point1Title, 1, 60) &&
+      isBoundedStr(data.point1Desc, 1, 200) &&
+      isBoundedStr(data.point2Title, 1, 60) &&
+      isBoundedStr(data.point2Desc, 1, 200) &&
+      isBoundedStr(data.point3Title, 1, 60) &&
+      isBoundedStr(data.point3Desc, 1, 200) &&
+      data.processSteps is list && data.processSteps.size() >= 1 && data.processSteps.size() <= 8 &&
+      data.processSteps[0] is string &&
+      data.stats is list && data.stats.size() <= 6 &&
+      (data.stats.size() == 0 || data.stats[0] is map) &&
+      data.experiences is list && data.experiences.size() <= 10 &&
+      (data.experiences.size() == 0 || data.experiences[0] is map) &&
+      data.projects is list && data.projects.size() <= 12 &&
+      (data.projects.size() == 0 || data.projects[0] is map) &&
+      data.education is list && data.education.size() <= 6 &&
+      (data.education.size() == 0 || data.education[0] is map) &&
+      isBoundedStr(data.skills, 0, 300) &&
+      isBoundedStr(data.languages, 0, 200) &&
+      isBoundedStr(data.hobbies, 0, 200) &&
+      data.principles is list && data.principles.size() >= 1 && data.principles.size() <= 8 &&
+      data.principles[0] is string &&
+      isBoundedStr(data.contactHeading, 1, 80) &&
+      isBoundedStr(data.contactEmail, 1, 120) &&
+      isBoundedStr(data.websiteUrl, 0, 300) &&
+      isBoundedStr(data.linkedinUrl, 0, 300) &&
+      isBoundedStr(data.githubUrl, 0, 300) &&
+      isBoundedStr(data.youtubeUrl, 0, 300) &&
+      isBoundedStr(data.footerYear, 1, 10) &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidAdminDoc(data) {
+      return data.keys().hasAll(['email', 'addedBy', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'addedBy', 'createdAt']) &&
+        isBoundedStr(data.email, 3, 120) &&
+        data.addedBy == request.auth.uid &&
+        data.createdAt == request.time;
+    }
+
+    // Health check sentinel doc
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Public portfolio profile document
+    match /portfolio/{profileId} {
+      allow get: if isValidId(profileId) && profileId == 'main';
+      allow list: if isAdmin();
+
+      allow create: if isValidId(profileId) &&
+        profileId == 'main' &&
+        isAdmin() &&
+        isValidPortfolio(incoming());
+
+      allow update: if isValidId(profileId) &&
+        profileId == 'main' &&
+        isAdmin() &&
+        isValidPortfolio(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'age', 'city', 'photoUrl',
+          'headlineLine1', 'headlineLine2', 'headlineLine3', 'intro',
+          'point1Title', 'point1Desc', 'point2Title', 'point2Desc', 'point3Title', 'point3Desc',
+          'processSteps', 'stats', 'experiences', 'projects', 'education',
+          'skills', 'languages', 'hobbies', 'principles',
+          'contactHeading', 'contactEmail', 'websiteUrl', 'linkedinUrl', 'githubUrl', 'youtubeUrl',
+          'footerYear', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(profileId) && profileId == 'main' && isAdmin();
+    }
+
+    // Admin UID registry
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerifiedUser() && (request.auth.uid == adminId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) && isAdmin() && isValidAdminDoc(incoming());
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}

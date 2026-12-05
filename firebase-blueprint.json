@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Public portfolio configuration and personal details editable by the authenticated portfolio owner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "age": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "headlineLine1": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "headlineLine2": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "headlineLine3": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "intro": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "point1Title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "point1Desc": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "point2Title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "point2Desc": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "point3Title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "point3Desc": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "processSteps": { "type": "array", "description": "Bounded workflow steps list (max 8)" },
+        "stats": { "type": "array", "description": "Bounded stats items list (max 6)" },
+        "experiences": { "type": "array", "description": "Bounded experience items list (max 10)" },
+        "projects": { "type": "array", "description": "Bounded selected work projects list (max 12)" },
+        "education": { "type": "array", "description": "Bounded education items list (max 6)" },
+        "skills": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "languages": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "hobbies": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "principles": { "type": "array", "description": "Bounded four-line principles list (max 8)" },
+        "contactHeading": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "contactEmail": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "websiteUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "githubUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "footerYear": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "age",
+        "city",
+        "photoUrl",
+        "headlineLine1",
+        "headlineLine2",
+        "headlineLine3",
+        "intro",
+        "point1Title",
+        "point1Desc",
+        "point2Title",
+        "point2Desc",
+        "point3Title",
+        "point3Desc",
+        "processSteps",
+        "stats",
+        "experiences",
+        "projects",
+        "education",
+        "skills",
+        "languages",
+        "hobbies",
+        "principles",
+        "contactHeading",
+        "contactEmail",
+        "websiteUrl",
+        "linkedinUrl",
+        "githubUrl",
+        "youtubeUrl",
+        "footerYear",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin role marker keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{profileId}": {
+      "schema": { "$ref": "#/entities/PortfolioProfile" },
+      "description": "Public portfolio content document (`/portfolio/main`) readable by visitors and writable only by verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin authorization registry checked by Firestore security rules."
+    }
+  }
+}
