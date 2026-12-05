@@ -315,10 +315,13 @@ export async function handleSendOtp(
   const gmailUser = process.env.GMAIL_USER?.trim();
   const gmailAppPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
   if (!gmailUser || !gmailAppPass) {
+    const missing = [
+      !gmailUser ? 'GMAIL_USER' : null,
+      !gmailAppPass ? 'GMAIL_APP_PASSWORD' : null,
+    ].filter(Boolean);
     sendJson(res, 503, {
       configured: false,
-      error:
-        'Gmail OTP is not configured on the server yet. Add GMAIL_USER and GMAIL_APP_PASSWORD in environment secrets.',
+      error: `Server missing ${missing.join(' & ')}. Add in Vercel Environment Variables (then Redeploy) or AI Studio Secrets.`,
     });
     return;
   }
